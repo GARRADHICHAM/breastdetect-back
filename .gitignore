@@ -1,0 +1,13 @@
+# Ignore model weights and checkpoints
+routers/modele/unet_mammography_best_model.h5
+routers/unet_mammography_best_model.h5
+
+# Secrets
+.env
+.env.*
+
+# Python env / bytecode
+.venv
+__pycache__
+**/__pycache__
+*.pyc

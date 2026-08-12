@@ -1,0 +1,11 @@
+.venv
+__pycache__
+**/__pycache__
+*.pyc
+.env
+.env.*
+.git
+.gitignore
+.python-version
+routers/modele
+*.h5

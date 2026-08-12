@@ -1,0 +1,35 @@
+# Deployment requirements for Linux containers (Hugging Face Spaces / Docker).
+# Differs from requirements.txt (local macOS dev) in two ways:
+#   - tensorflow-macos + tensorflow-metal (Apple Silicon only, won't install on
+#     Linux) are replaced with plain tensorflow.
+#   - torch / torchvision are dropped: they're only used by routers/src/modeling
+#     (the vendored GMIC code), which nothing in main.py imports. Confirmed dead
+#     code as of this deploy — saves ~2GB and a lot of build time. If that code
+#     ever gets wired up, add torch/torchvision back here.
+fastapi
+uvicorn==0.35.*
+tensorflow==2.16.*
+pillow
+numpy==1.24.3
+python-multipart
+boto3
+botocore
+pydantic
+sqlalchemy
+requests
+scikit-learn
+opencv-python-headless==4.8.1.78
+scikit-image==0.22.0
+python-dotenv
+pymongo[srv]==4.6.0
+dnspython==2.4.2
+certifi==2023.11.17
+matplotlib==3.7.2
+email-validator
+scipy
+pydicom
+imageio
+python-jose[cryptography]==3.3.0
+passlib
+bcrypt==4.0.1
+gdown
